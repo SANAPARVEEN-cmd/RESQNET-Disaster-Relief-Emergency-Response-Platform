@@ -1,0 +1,98 @@
+[
+  {
+    "id": "VOL-001",
+    "name": "Sarah Mitchell",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah",
+    "skills": ["First Aid", "Search & Rescue", "Medical"],
+    "distance": 2.1,
+    "rating": 4.9,
+    "availability": "available",
+    "currentAssignment": "DIS-2026-002",
+    "phone": "+1-555-0101",
+    "completedMissions": 47
+  },
+  {
+    "id": "VOL-002",
+    "name": "James Rodriguez",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=James",
+    "skills": ["Firefighting", "Logistics", "Driving"],
+    "distance": 5.3,
+    "rating": 4.7,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-003",
+    "phone": "+1-555-0102",
+    "completedMissions": 32
+  },
+  {
+    "id": "VOL-003",
+    "name": "Emily Chen",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Emily",
+    "skills": ["Medical", "Translation", "Counseling"],
+    "distance": 1.8,
+    "rating": 4.8,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-001",
+    "phone": "+1-555-0103",
+    "completedMissions": 56
+  },
+  {
+    "id": "VOL-004",
+    "name": "Michael Thompson",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Michael",
+    "skills": ["Engineering", "Heavy Equipment", "Search & Rescue"],
+    "distance": 7.2,
+    "rating": 4.6,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-005",
+    "phone": "+1-555-0104",
+    "completedMissions": 28
+  },
+  {
+    "id": "VOL-005",
+    "name": "Aisha Patel",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Aisha",
+    "skills": ["Medical", "First Aid", "Nutrition"],
+    "distance": 3.0,
+    "rating": 5.0,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-002",
+    "phone": "+1-555-0105",
+    "completedMissions": 63
+  },
+  {
+    "id": "VOL-006",
+    "name": "David Kim",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=David",
+    "skills": ["IT Support", "Communications", "Logistics"],
+    "distance": 4.5,
+    "rating": 4.5,
+    "availability": "available",
+    "currentAssignment": null,
+    "phone": "+1-555-0106",
+    "completedMissions": 19
+  },
+  {
+    "id": "VOL-007",
+    "name": "Lisa Anderson",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Lisa",
+    "skills": ["First Aid", "Child Care", "Driving"],
+    "distance": 2.7,
+    "rating": 4.7,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-001",
+    "phone": "+1-555-0107",
+    "completedMissions": 41
+  },
+  {
+    "id": "VOL-008",
+    "name": "Robert Wilson",
+    "photo": "https://api.dicebear.com/7.x/avataaars/svg?seed=Robert",
+    "skills": ["Search & Rescue", "Climbing", "Navigation"],
+    "distance": 9.1,
+    "rating": 4.8,
+    "availability": "busy",
+    "currentAssignment": "DIS-2026-005",
+    "phone": "+1-555-0108",
+    "completedMissions": 35
+  }
+]

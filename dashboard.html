@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard — ResQNet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            'stormy-teal': '#006466', 'dark-teal': '#065A60', 'dark-ocean': '#0B525B',
+            'steel-teal': '#144552', 'charcoal-blue': '#1B3A4B', 'deep-space': '#212F45',
+            success: '#22C55E', warning: '#F59E0B', danger: '#EF4444', info: '#38BDF8',
+            'text-primary': '#F8FAFC', 'text-secondary': '#CBD5E1',
+          },
+          fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Space Grotesk', 'Inter', 'sans-serif'] },
+        },
+      },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/dashboard.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+  <div id="mouse-glow" aria-hidden="true"></div>
+  <div id="sidebar-container"></div>
+
+  <div class="lg:ml-64 min-h-screen">
+    <div id="topbar-container"></div>
+    <main id="main-content" class="p-4 lg:p-6 page-enter" tabindex="-1">
+      <div id="stats-grid" class="dashboard-grid mb-6"></div>
+
+      <div class="grid lg:grid-cols-3 gap-6 mb-6">
+        <div class="lg:col-span-2 glass-card rounded-2xl p-5 border border-white/10">
+          <div class="widget-header">
+            <h2 class="font-semibold text-text-primary">Disaster Trends</h2>
+          </div>
+          <div class="chart-container"><canvas id="dashboard-chart"></canvas></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <div class="widget-header">
+            <h2 class="font-semibold text-text-primary">Quick Actions</h2>
+          </div>
+          <div id="quick-actions" class="quick-actions-grid"></div>
+        </div>
+      </div>
+
+      <div class="grid lg:grid-cols-2 gap-6">
+        <div class="glass-card rounded-2xl border border-white/10 overflow-hidden">
+          <div class="widget-header px-5 pt-5">
+            <h2 class="font-semibold text-text-primary">Recent Activity</h2>
+          </div>
+          <div id="activity-feed" class="activity-feed"></div>
+        </div>
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <div class="widget-header">
+            <h2 class="font-semibold text-text-primary">Shelter Occupancy</h2>
+          </div>
+          <div id="shelter-bars" class="space-y-4"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { initLayout, renderTopBar, renderStatCard } from './js/components.js';
+    import { getDashboardStats, renderRecentActivities, renderQuickActions } from './js/dashboard.js';
+    import { createLineChart } from './js/charts.js';
+    import { calcOccupancy } from './js/utils.js';
+    import './js/app.js';
+
+    const user = requireAuth();
+    if (!user) throw new Error('Unauthorized');
+
+    document.getElementById('topbar-container').innerHTML = renderTopBar('Dashboard', `Welcome back, ${user.name}`);
+    initLayout('dashboard.html');
+
+    const stats = await getDashboardStats();
+
+    document.getElementById('stats-grid').innerHTML = [
+      renderStatCard('Active Disasters', stats.activeDisasters, 'alert-triangle', 12, 'danger'),
+      renderStatCard('Active Volunteers', stats.activeVolunteers, 'users', -5, 'success'),
+      renderStatCard('Open Shelters', stats.availableShelters, 'home', null, 'info'),
+      renderStatCard('Emergency Requests', stats.emergencyRequests, 'siren', 8, 'warning'),
+      renderStatCard('Shelter Occupancy', stats.shelterOccupancy + '%', 'bed', null, 'stormy-teal'),
+      renderStatCard('Low Stock Items', stats.lowStock, 'package', 15, 'danger'),
+    ].join('');
+
+    document.getElementById('quick-actions').innerHTML = renderQuickActions(user.role);
+    document.getElementById('activity-feed').innerHTML = renderRecentActivities(stats.activities);
+
+    document.getElementById('shelter-bars').innerHTML = stats.shelters.slice(0, 5).map(s => {
+      const occ = calcOccupancy(s.occupied, s.capacity);
+      const color = occ > 90 ? 'bg-danger' : occ > 70 ? 'bg-warning' : 'bg-success';
+      return `
+        <div>
+          <div class="flex justify-between text-sm mb-1">
+            <span class="text-text-primary">${s.name}</span>
+            <span class="text-text-secondary">${occ}%</span>
+          </div>
+          <div class="h-2 bg-white/10 rounded-full overflow-hidden">
+            <div class="h-full ${color} rounded-full" style="width:${occ}%"></div>
+          </div>
+        </div>`;
+    }).join('');
+
+    createLineChart(
+      document.getElementById('dashboard-chart'),
+      ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul'],
+      [12, 19, 8, 24, 32, 18, stats.activeDisasters + 15],
+      'Emergency Reports'
+    );
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

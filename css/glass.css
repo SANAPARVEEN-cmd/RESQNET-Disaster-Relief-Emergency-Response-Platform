@@ -1,0 +1,38 @@
+/* Glassmorphism */
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+}
+
+.glass-card-strong {
+  background: rgba(27, 58, 75, 0.6);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.glass-input {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  backdrop-filter: blur(8px);
+  color: #F8FAFC;
+}
+
+.glass-input:focus {
+  border-color: rgba(0, 100, 102, 0.6);
+  box-shadow: 0 0 0 3px rgba(0, 100, 102, 0.2);
+  outline: none;
+}
+
+.glass-input::placeholder {
+  color: rgba(203, 213, 225, 0.5);
+}
+
+.glass-nav {
+  background: rgba(33, 47, 69, 0.85);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}

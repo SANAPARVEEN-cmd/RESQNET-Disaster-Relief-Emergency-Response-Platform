@@ -1,0 +1,18 @@
+{
+  "name": "ResQNet — Disaster Relief Platform",
+  "short_name": "ResQNet",
+  "description": "Disaster Relief & Emergency Response Platform",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "background_color": "#212F45",
+  "theme_color": "#006466",
+  "orientation": "any",
+  "icons": [
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

@@ -1,0 +1,57 @@
+[
+  {
+    "id": "ANN-001",
+    "title": "Cyclone Warning — Coastal Evacuation",
+    "type": "emergency",
+    "content": "A cyclonic storm is approaching the coastal region. All residents in Zone A and B must evacuate immediately to designated shelters.",
+    "author": "Admin",
+    "role": "admin",
+    "timestamp": "2026-07-20T06:30:00Z",
+    "priority": "critical",
+    "approved": true
+  },
+  {
+    "id": "ANN-002",
+    "title": "Central Shelter — Food Distribution Schedule",
+    "type": "shelter",
+    "content": "Food distribution at Central Community Relief Camp: Breakfast 7AM, Lunch 12PM, Dinner 6PM. Please bring your shelter ID.",
+    "author": "Relief NGO",
+    "role": "ngo",
+    "timestamp": "2026-07-20T08:00:00Z",
+    "priority": "normal",
+    "approved": true
+  },
+  {
+    "id": "ANN-003",
+    "title": "Water Supply Shortage Alert",
+    "type": "resource",
+    "content": "Bottled water supplies are running low. Please use water sparingly. Additional shipments expected within 24 hours.",
+    "author": "Relief NGO",
+    "role": "ngo",
+    "timestamp": "2026-07-20T09:00:00Z",
+    "priority": "high",
+    "approved": true
+  },
+  {
+    "id": "ANN-004",
+    "title": "Safety Guidelines During Aftershocks",
+    "type": "safety",
+    "content": "Drop, Cover, and Hold On during aftershocks. Stay away from damaged buildings. Use emergency exits only.",
+    "author": "Admin",
+    "role": "admin",
+    "timestamp": "2026-07-19T15:00:00Z",
+    "priority": "high",
+    "approved": true
+  },
+  {
+    "id": "ANN-005",
+    "title": "Volunteer Registration Open",
+    "type": "info",
+    "content": "We urgently need volunteers with medical training. Register at any relief camp or through the ResQNet platform.",
+    "author": "Admin",
+    "role": "admin",
+    "timestamp": "2026-07-18T10:00:00Z",
+    "priority": "normal",
+    "approved": true
+  }
+]

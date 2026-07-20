@@ -1,0 +1,82 @@
+[
+  {
+    "id": "RES-001",
+    "category": "Food",
+    "name": "Emergency Food Packs",
+    "stock": 8500,
+    "maxStock": 10000,
+    "unit": "packs",
+    "status": "adequate",
+    "lastUpdated": "2026-07-20T10:00:00Z"
+  },
+  {
+    "id": "RES-002",
+    "category": "Water",
+    "name": "Bottled Water (1L)",
+    "stock": 1200,
+    "maxStock": 15000,
+    "unit": "bottles",
+    "status": "low",
+    "lastUpdated": "2026-07-20T09:30:00Z"
+  },
+  {
+    "id": "RES-003",
+    "category": "Medicine",
+    "name": "First Aid Kits",
+    "stock": 340,
+    "maxStock": 500,
+    "unit": "kits",
+    "status": "adequate",
+    "lastUpdated": "2026-07-20T08:00:00Z"
+  },
+  {
+    "id": "RES-004",
+    "category": "Medicine",
+    "name": "Antibiotics Supply",
+    "stock": 45,
+    "maxStock": 200,
+    "unit": "doses",
+    "status": "critical",
+    "lastUpdated": "2026-07-19T16:00:00Z"
+  },
+  {
+    "id": "RES-005",
+    "category": "Blankets",
+    "name": "Thermal Blankets",
+    "stock": 2100,
+    "maxStock": 3000,
+    "unit": "units",
+    "status": "adequate",
+    "lastUpdated": "2026-07-20T07:00:00Z"
+  },
+  {
+    "id": "RES-006",
+    "category": "Generators",
+    "name": "Portable Generators",
+    "stock": 12,
+    "maxStock": 25,
+    "unit": "units",
+    "status": "low",
+    "lastUpdated": "2026-07-18T14:00:00Z"
+  },
+  {
+    "id": "RES-007",
+    "category": "Medical Kits",
+    "name": "Advanced Trauma Kits",
+    "stock": 78,
+    "maxStock": 100,
+    "unit": "kits",
+    "status": "adequate",
+    "lastUpdated": "2026-07-20T11:00:00Z"
+  },
+  {
+    "id": "RES-008",
+    "category": "Food",
+    "name": "Baby Formula",
+    "stock": 890,
+    "maxStock": 1000,
+    "unit": "cans",
+    "status": "adequate",
+    "lastUpdated": "2026-07-20T06:00:00Z"
+  }
+]

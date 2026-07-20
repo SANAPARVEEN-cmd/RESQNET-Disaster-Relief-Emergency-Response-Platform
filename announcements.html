@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Announcements — ResQNet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        'stormy-teal': '#006466', 'dark-teal': '#065A60', 'charcoal-blue': '#1B3A4B', 'deep-space': '#212F45',
+        success: '#22C55E', danger: '#EF4444', warning: '#F59E0B', info: '#38BDF8',
+        'text-primary': '#F8FAFC', 'text-secondary': '#CBD5E1',
+      }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Space Grotesk', 'Inter', 'sans-serif'] } } },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="mouse-glow" aria-hidden="true"></div>
+  <div id="sidebar-container"></div>
+  <div class="lg:ml-64 min-h-screen">
+    <div id="topbar-container"></div>
+    <main id="main-content" class="p-4 lg:p-6 page-enter" tabindex="-1">
+      <div id="publish-section" class="hidden glass-card rounded-2xl p-6 mb-6 border border-white/10">
+        <h2 class="font-semibold text-text-primary mb-4">Publish Announcement</h2>
+        <form id="announce-form" class="space-y-4">
+          <input type="text" name="title" required placeholder="Title" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+          <select name="type" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+            <option value="emergency">Emergency Alert</option>
+            <option value="shelter">Shelter Update</option>
+            <option value="resource">Resource Alert</option>
+            <option value="safety">Safety Guidelines</option>
+            <option value="info">Information</option>
+          </select>
+          <select name="priority" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+            <option value="normal">Normal</option>
+            <option value="high">High</option>
+            <option value="critical">Critical</option>
+          </select>
+          <textarea name="content" required rows="3" placeholder="Announcement content..." class="glass-input w-full px-4 py-2.5 rounded-xl text-sm resize-none"></textarea>
+          <button type="submit" class="px-6 py-2.5 rounded-xl bg-stormy-teal text-white text-sm hover:bg-dark-teal transition-colors">Publish</button>
+        </form>
+      </div>
+      <div id="announcements-list" class="space-y-4"></div>
+    </main>
+  </div>
+  <script type="module">
+    import { requireAuth, getCurrentUser } from './js/auth.js';
+    import { initLayout, renderTopBar } from './js/components.js';
+    import { loadAnnouncements, setLocal, getLocal, generateId, addActivity } from './js/storage.js';
+    import { formatDate, formatRelative } from './js/utils.js';
+    import { showToast } from './js/notification.js';
+    import './js/app.js';
+
+    const user = requireAuth();
+    document.getElementById('topbar-container').innerHTML = renderTopBar('Announcements', 'Emergency alerts and updates');
+    initLayout('announcements.html');
+
+    if (user.role === 'ngo' || user.role === 'admin') {
+      document.getElementById('publish-section').classList.remove('hidden');
+    }
+
+    const TYPE_ICONS = { emergency: 'siren', shelter: 'home', resource: 'package', safety: 'shield', info: 'info' };
+    const PRIORITY_COLORS = { critical: 'border-danger/50', high: 'border-warning/50', normal: 'border-white/10' };
+
+    async function render() {
+      const announcements = await loadAnnouncements();
+      document.getElementById('announcements-list').innerHTML = announcements.map(a => `
+        <article class="glass-card rounded-2xl p-5 border ${PRIORITY_COLORS[a.priority] || 'border-white/10'} hover-lift">
+          <div class="flex items-start gap-4">
+            <div class="w-10 h-10 rounded-xl bg-stormy-teal/20 flex items-center justify-center shrink-0">
+              <i data-lucide="${TYPE_ICONS[a.type] || 'megaphone'}" class="w-5 h-5 text-stormy-teal"></i>
+            </div>
+            <div class="flex-1">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h3 class="font-semibold text-text-primary">${a.title}</h3>
+                ${a.priority === 'critical' ? '<span class="badge badge-critical">Critical</span>' : ''}
+                ${a.priority === 'high' ? '<span class="badge badge-high">High</span>' : ''}
+              </div>
+              <p class="text-sm text-text-secondary mt-2">${a.content}</p>
+              <div class="flex items-center gap-4 mt-3 text-xs text-text-secondary">
+                <span>${a.author}</span>
+                <span>${formatRelative(a.timestamp)}</span>
+                <span class="capitalize">${a.type.replace('-', ' ')}</span>
+              </div>
+            </div>
+          </div>
+        </article>`).join('');
+      lucide.createIcons();
+    }
+
+    document.getElementById('announce-form')?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const ann = {
+        id: generateId('ANN'),
+        title: fd.get('title'),
+        type: fd.get('type'),
+        content: fd.get('content'),
+        priority: fd.get('priority'),
+        author: user.name,
+        role: user.role,
+        timestamp: new Date().toISOString(),
+        approved: user.role === 'admin',
+      };
+      const custom = getLocal('announcements_custom', []);
+      custom.unshift(ann);
+      setLocal('announcements_custom', custom);
+      addActivity('announcement', `Published: ${ann.title}`);
+      showToast('Announcement published', 'success');
+      e.target.reset();
+      render();
+    });
+
+    render();
+  </script>
+</body>
+</html>

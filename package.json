@@ -1,0 +1,9 @@
+{
+  "name": "resqnet",
+  "version": "1.0.0",
+  "description": "Disaster Relief & Emergency Response Platform",
+  "scripts": {
+    "start": "npx serve . -p 3000",
+    "dev": "npx serve . -p 3000"
+  }
+}

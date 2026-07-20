@@ -1,0 +1,72 @@
+[
+  {
+    "id": "DIS-2026-001",
+    "type": "Flood",
+    "severity": "critical",
+    "description": "Severe flooding in downtown area due to heavy rainfall. Multiple buildings evacuated.",
+    "victimCount": 450,
+    "location": "Downtown Metro, Sector 7",
+    "coordinates": { "lat": 28.6139, "lng": 77.209 },
+    "status": "active",
+    "priority": "high",
+    "timestamp": "2026-07-18T08:30:00Z",
+    "reportedBy": "citizen@resqnet.local",
+    "assignedVolunteers": ["VOL-003", "VOL-007"]
+  },
+  {
+    "id": "DIS-2026-002",
+    "type": "Earthquake",
+    "severity": "high",
+    "description": "Magnitude 5.8 earthquake caused structural damage to residential buildings.",
+    "victimCount": 1200,
+    "location": "North Ridge District",
+    "coordinates": { "lat": 28.7041, "lng": 77.1025 },
+    "status": "active",
+    "priority": "critical",
+    "timestamp": "2026-07-19T14:15:00Z",
+    "reportedBy": "admin@resqnet.local",
+    "assignedVolunteers": ["VOL-001", "VOL-005"]
+  },
+  {
+    "id": "DIS-2026-003",
+    "type": "Wildfire",
+    "severity": "medium",
+    "description": "Forest fire spreading toward suburban areas. Evacuation orders in effect.",
+    "victimCount": 85,
+    "location": "Green Valley Hills",
+    "coordinates": { "lat": 28.5355, "lng": 77.391 },
+    "status": "monitoring",
+    "priority": "medium",
+    "timestamp": "2026-07-17T11:00:00Z",
+    "reportedBy": "ngo@resqnet.local",
+    "assignedVolunteers": ["VOL-002"]
+  },
+  {
+    "id": "DIS-2026-004",
+    "type": "Storm",
+    "severity": "high",
+    "description": "Cyclonic storm with 120km/h winds causing power outages across the region.",
+    "victimCount": 3200,
+    "location": "Coastal Region East",
+    "coordinates": { "lat": 28.4595, "lng": 77.0266 },
+    "status": "active",
+    "priority": "high",
+    "timestamp": "2026-07-20T06:00:00Z",
+    "reportedBy": "citizen@resqnet.local",
+    "assignedVolunteers": []
+  },
+  {
+    "id": "DIS-2026-005",
+    "type": "Landslide",
+    "severity": "critical",
+    "description": "Major landslide blocking main highway. Several vehicles trapped.",
+    "victimCount": 45,
+    "location": "Mountain Pass Route 42",
+    "coordinates": { "lat": 28.628, "lng": 77.3649 },
+    "status": "active",
+    "priority": "critical",
+    "timestamp": "2026-07-20T09:45:00Z",
+    "reportedBy": "volunteer@resqnet.local",
+    "assignedVolunteers": ["VOL-004", "VOL-008"]
+  }
+]

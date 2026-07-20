@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Missing Persons — ResQNet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        'stormy-teal': '#006466', 'charcoal-blue': '#1B3A4B', 'deep-space': '#212F45',
+        success: '#22C55E', danger: '#EF4444', warning: '#F59E0B', info: '#38BDF8',
+        'text-primary': '#F8FAFC', 'text-secondary': '#CBD5E1',
+      }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Space Grotesk', 'Inter', 'sans-serif'] } } },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="mouse-glow" aria-hidden="true"></div>
+  <div id="sidebar-container"></div>
+  <div class="lg:ml-64 min-h-screen">
+    <div id="topbar-container"></div>
+    <main id="main-content" class="p-4 lg:p-6 page-enter" tabindex="-1">
+      <div class="glass-card rounded-2xl p-4 mb-6 border border-white/10 flex flex-wrap gap-4">
+        <input type="search" id="mp-search" data-search placeholder="Search by name..." class="glass-input flex-1 min-w-[200px] px-4 py-2.5 rounded-xl text-sm">
+        <select id="mp-filter" class="glass-input px-4 py-2.5 rounded-xl text-sm">
+          <option value="all">All Status</option>
+          <option value="searching">Searching</option>
+          <option value="found">Found</option>
+        </select>
+        <button id="add-mp-btn" class="px-4 py-2.5 rounded-xl bg-stormy-teal text-white text-sm hover:bg-dark-teal transition-colors flex items-center gap-2">
+          <i data-lucide="plus" class="w-4 h-4"></i> Report Missing
+        </button>
+      </div>
+      <div id="mp-grid" class="grid md:grid-cols-2 xl:grid-cols-3 gap-5"></div>
+    </main>
+  </div>
+
+  <!-- Add Modal -->
+  <div id="mp-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/60 backdrop-blur-sm">
+    <div class="glass-card rounded-2xl p-6 max-w-md mx-4 w-full border border-white/10">
+      <h3 class="font-semibold text-text-primary mb-4">Report Missing Person</h3>
+      <form id="mp-form" class="space-y-4">
+        <input type="text" name="name" required placeholder="Full Name" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+        <input type="number" name="age" required placeholder="Age" min="0" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+        <input type="text" name="lastSeen" required placeholder="Last Seen Location" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+        <input type="tel" name="contact" required placeholder="Contact Number" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+        <textarea name="description" required placeholder="Description..." rows="3" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm resize-none"></textarea>
+        <div class="flex gap-3">
+          <button type="button" id="mp-cancel" class="flex-1 py-2.5 rounded-xl border border-white/10 text-text-secondary">Cancel</button>
+          <button type="submit" class="flex-1 py-2.5 rounded-xl bg-stormy-teal text-white">Submit</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { initLayout, renderTopBar } from './js/components.js';
+    import { loadMissingPersons, setLocal, getLocal, generateId, addActivity } from './js/storage.js';
+    import { formatDate, debounce, getStatusColor } from './js/utils.js';
+    import { showToast } from './js/notification.js';
+    import './js/app.js';
+
+    requireAuth();
+    document.getElementById('topbar-container').innerHTML = renderTopBar('Missing Persons', 'Track and update missing person reports');
+    initLayout('missing-persons.html');
+
+    let persons = await loadMissingPersons();
+    const grid = document.getElementById('mp-grid');
+    const modal = document.getElementById('mp-modal');
+
+    function render(list) {
+      grid.innerHTML = list.map(p => `
+        <div class="glass-card rounded-2xl p-5 border border-white/10 hover-lift">
+          <div class="flex items-start gap-4">
+            <img src="${p.photo}" alt="" class="w-16 h-16 rounded-xl bg-white/10">
+            <div class="flex-1">
+              <div class="flex items-center justify-between">
+                <h3 class="font-semibold text-text-primary">${p.name}</h3>
+                <span class="text-xs capitalize ${getStatusColor(p.status)}">${p.status}</span>
+              </div>
+              <p class="text-xs text-text-secondary mt-1">Age ${p.age}</p>
+              <p class="text-sm text-text-secondary mt-2 truncate-2">${p.description}</p>
+              <div class="mt-3 text-xs text-text-secondary space-y-1">
+                <p class="flex items-center gap-1"><i data-lucide="map-pin" class="w-3 h-3"></i> ${p.lastSeen}</p>
+                <p class="flex items-center gap-1"><i data-lucide="clock" class="w-3 h-3"></i> ${formatDate(p.lastSeenDate)}</p>
+                <p class="flex items-center gap-1"><i data-lucide="phone" class="w-3 h-3"></i> ${p.contact}</p>
+              </div>
+              ${p.status === 'searching' ? `<button data-status="${p.id}" class="mt-3 w-full py-2 rounded-lg bg-success/20 text-success text-xs hover:bg-success/30">Mark as Found</button>` : ''}
+            </div>
+          </div>
+        </div>`).join('');
+      lucide.createIcons();
+    }
+
+    function filter() {
+      const q = document.getElementById('mp-search').value.toLowerCase();
+      const f = document.getElementById('mp-filter').value;
+      let filtered = persons.filter(p => p.name.toLowerCase().includes(q));
+      if (f !== 'all') filtered = filtered.filter(p => p.status === f);
+      render(filtered);
+    }
+
+    document.getElementById('mp-search').addEventListener('input', debounce(filter));
+    document.getElementById('mp-filter').addEventListener('change', filter);
+
+    document.getElementById('add-mp-btn').addEventListener('click', () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    });
+    document.getElementById('mp-cancel').addEventListener('click', () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    });
+
+    document.getElementById('mp-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      const person = {
+        id: generateId('MP'),
+        name: fd.get('name'),
+        age: parseInt(fd.get('age')),
+        lastSeen: fd.get('lastSeen'),
+        lastSeenDate: new Date().toISOString(),
+        contact: fd.get('contact'),
+        description: fd.get('description'),
+        status: 'searching',
+        photo: `https://api.dicebear.com/7.x/personas/svg?seed=${fd.get('name')}`,
+        reportedBy: getLocal('currentUser')?.email,
+      };
+      const custom = getLocal('missing_persons_custom', []);
+      custom.unshift(person);
+      setLocal('missing_persons_custom', custom);
+      addActivity('missing', `Missing person reported: ${person.name}`);
+      showToast('Missing person report submitted', 'success');
+      modal.classList.add('hidden');
+      persons = [...custom, ...(await loadMissingPersons()).filter(p => !custom.find(c => c.id === p.id))];
+      filter();
+    });
+
+    grid.addEventListener('click', (e) => {
+      const id = e.target.dataset.status;
+      if (!id) return;
+      const custom = getLocal('missing_persons_status', {});
+      custom[id] = 'found';
+      setLocal('missing_persons_status', custom);
+      persons = persons.map(p => p.id === id ? { ...p, status: 'found' } : p);
+      addActivity('found', `Missing person ${id} marked as found`);
+      showToast('Status updated to Found', 'success');
+      filter();
+    });
+
+    render(persons);
+  </script>
+</body>
+</html>

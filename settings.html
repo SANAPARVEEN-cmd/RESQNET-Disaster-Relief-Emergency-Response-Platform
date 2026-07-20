@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Settings — ResQNet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        'stormy-teal': '#006466', 'dark-teal': '#065A60', 'charcoal-blue': '#1B3A4B', 'deep-space': '#212F45',
+        success: '#22C55E', danger: '#EF4444', warning: '#F59E0B', info: '#38BDF8',
+        'text-primary': '#F8FAFC', 'text-secondary': '#CBD5E1',
+      }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Space Grotesk', 'Inter', 'sans-serif'] } } },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="mouse-glow" aria-hidden="true"></div>
+  <div id="sidebar-container"></div>
+  <div class="lg:ml-64 min-h-screen">
+    <div id="topbar-container"></div>
+    <main id="main-content" class="p-4 lg:p-6 page-enter max-w-2xl" tabindex="-1">
+      <div class="space-y-4">
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2"><i data-lucide="moon" class="w-5 h-5"></i> Appearance</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div><p class="text-sm text-text-primary">Dark Mode</p><p class="text-xs text-text-secondary">Use dark theme</p></div>
+              <div id="toggle-dark" class="toggle-switch active" role="switch" aria-checked="true" tabindex="0"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><p class="text-sm text-text-primary">High Contrast</p><p class="text-xs text-text-secondary">Increase contrast for readability</p></div>
+              <div id="toggle-contrast" class="toggle-switch" role="switch" aria-checked="false" tabindex="0"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><p class="text-sm text-text-primary">Reduced Motion</p><p class="text-xs text-text-secondary">Minimize animations</p></div>
+              <div id="toggle-motion" class="toggle-switch" role="switch" aria-checked="false" tabindex="0"></div>
+            </div>
+            <div>
+              <label class="text-sm text-text-primary">Font Size</label>
+              <select id="font-size" class="glass-input w-full mt-2 px-4 py-2.5 rounded-xl text-sm">
+                <option value="small">Small</option>
+                <option value="medium" selected>Medium</option>
+                <option value="large">Large</option>
+                <option value="xlarge">Extra Large</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2"><i data-lucide="bell" class="w-5 h-5"></i> Notifications</h3>
+          <div class="space-y-4">
+            <div class="flex items-center justify-between">
+              <div><p class="text-sm text-text-primary">Push Notifications</p><p class="text-xs text-text-secondary">Receive emergency alerts</p></div>
+              <div id="toggle-notifications" class="toggle-switch active" role="switch" tabindex="0"></div>
+            </div>
+            <div class="flex items-center justify-between">
+              <div><p class="text-sm text-text-primary">Sound Alerts</p><p class="text-xs text-text-secondary">Play sound for critical alerts</p></div>
+              <div id="toggle-sound" class="toggle-switch" role="switch" tabindex="0"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2"><i data-lucide="keyboard" class="w-5 h-5"></i> Keyboard Shortcuts</h3>
+          <div class="space-y-2 text-sm">
+            <div class="flex justify-between"><kbd class="px-2 py-0.5 rounded bg-white/10 text-text-secondary">G then D</kbd><span class="text-text-secondary">Dashboard</span></div>
+            <div class="flex justify-between"><kbd class="px-2 py-0.5 rounded bg-white/10 text-text-secondary">G then R</kbd><span class="text-text-secondary">Report</span></div>
+            <div class="flex justify-between"><kbd class="px-2 py-0.5 rounded bg-white/10 text-text-secondary">G then S</kbd><span class="text-text-secondary">Shelters</span></div>
+            <div class="flex justify-between"><kbd class="px-2 py-0.5 rounded bg-white/10 text-text-secondary">?</kbd><span class="text-text-secondary">Show all shortcuts</span></div>
+          </div>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2"><i data-lucide="globe" class="w-5 h-5"></i> Language</h3>
+          <select id="language" class="glass-input w-full px-4 py-2.5 rounded-xl text-sm">
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="fr">Français</option>
+            <option value="hi">हिन्दी</option>
+          </select>
+        </div>
+
+        <div class="glass-card rounded-2xl p-5 border border-white/10">
+          <h3 class="font-semibold text-text-primary mb-4 flex items-center gap-2"><i data-lucide="shield" class="w-5 h-5"></i> Privacy & Data</h3>
+          <p class="text-sm text-text-secondary mb-4">All data is stored locally in your browser. No data is sent to external servers.</p>
+          <button id="clear-data" class="px-4 py-2 rounded-xl bg-danger/20 text-danger text-sm hover:bg-danger/30 transition-colors">Clear All Local Data</button>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { initLayout, renderTopBar } from './js/components.js';
+    import { getSettings, saveSettings } from './js/theme.js';
+    import { showToast } from './js/notification.js';
+    import './js/app.js';
+
+    requireAuth();
+    document.getElementById('topbar-container').innerHTML = renderTopBar('Settings', 'Customize your experience');
+    initLayout('settings.html');
+
+    const settings = getSettings();
+
+    function bindToggle(id, key) {
+      const el = document.getElementById(id);
+      if (settings[key]) el.classList.add('active');
+      el.addEventListener('click', () => {
+        el.classList.toggle('active');
+        saveSettings({ [key]: el.classList.contains('active') });
+        showToast('Settings saved', 'success', 2000);
+      });
+    }
+
+    bindToggle('toggle-dark', 'darkMode');
+    bindToggle('toggle-contrast', 'highContrast');
+    bindToggle('toggle-motion', 'reducedMotion');
+    bindToggle('toggle-notifications', 'notifications');
+    bindToggle('toggle-sound', 'soundAlerts');
+
+    document.getElementById('font-size').value = settings.fontSize;
+    document.getElementById('language').value = settings.language;
+
+    document.getElementById('font-size').addEventListener('change', (e) => {
+      saveSettings({ fontSize: e.target.value });
+      showToast('Font size updated', 'success', 2000);
+    });
+    document.getElementById('language').addEventListener('change', (e) => {
+      saveSettings({ language: e.target.value });
+      showToast('Language preference saved', 'success', 2000);
+    });
+
+    document.getElementById('clear-data').addEventListener('click', () => {
+      if (confirm('Clear all local data? This cannot be undone.')) {
+        const user = localStorage.getItem('currentUser');
+        localStorage.clear();
+        if (user) localStorage.setItem('currentUser', user);
+        showToast('Local data cleared', 'success');
+      }
+    });
+
+    lucide.createIcons();
+  </script>
+</body>
+</html>

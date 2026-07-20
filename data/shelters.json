@@ -1,0 +1,80 @@
+[
+  {
+    "id": "SHL-001",
+    "name": "Central Community Relief Camp",
+    "address": "123 Main Street, Downtown Metro",
+    "distance": 1.2,
+    "capacity": 500,
+    "occupied": 387,
+    "foodAvailable": true,
+    "medicalSupport": true,
+    "contact": "+1-800-555-0101",
+    "status": "open",
+    "coordinates": { "lat": 28.6139, "lng": 77.209 }
+  },
+  {
+    "id": "SHL-002",
+    "name": "North Ridge Emergency Shelter",
+    "address": "456 Oak Avenue, North Ridge",
+    "distance": 3.5,
+    "capacity": 300,
+    "occupied": 298,
+    "foodAvailable": true,
+    "medicalSupport": true,
+    "contact": "+1-800-555-0102",
+    "status": "near-full",
+    "coordinates": { "lat": 28.7041, "lng": 77.1025 }
+  },
+  {
+    "id": "SHL-003",
+    "name": "Green Valley Temporary Camp",
+    "address": "789 Pine Road, Green Valley",
+    "distance": 8.2,
+    "capacity": 200,
+    "occupied": 45,
+    "foodAvailable": true,
+    "medicalSupport": false,
+    "contact": "+1-800-555-0103",
+    "status": "open",
+    "coordinates": { "lat": 28.5355, "lng": 77.391 }
+  },
+  {
+    "id": "SHL-004",
+    "name": "Coastal Safe Haven",
+    "address": "321 Beach Boulevard, Coastal East",
+    "distance": 12.0,
+    "capacity": 800,
+    "occupied": 620,
+    "foodAvailable": true,
+    "medicalSupport": true,
+    "contact": "+1-800-555-0104",
+    "status": "open",
+    "coordinates": { "lat": 28.4595, "lng": 77.0266 }
+  },
+  {
+    "id": "SHL-005",
+    "name": "Mountain View Relief Center",
+    "address": "654 Summit Drive, Mountain Pass",
+    "distance": 15.7,
+    "capacity": 150,
+    "occupied": 150,
+    "foodAvailable": false,
+    "medicalSupport": true,
+    "contact": "+1-800-555-0105",
+    "status": "full",
+    "coordinates": { "lat": 28.628, "lng": 77.3649 }
+  },
+  {
+    "id": "SHL-006",
+    "name": "University Gymnasium Shelter",
+    "address": "100 Campus Way, University District",
+    "distance": 4.8,
+    "capacity": 400,
+    "occupied": 210,
+    "foodAvailable": true,
+    "medicalSupport": true,
+    "contact": "+1-800-555-0106",
+    "status": "open",
+    "coordinates": { "lat": 28.545, "lng": 77.19 }
+  }
+]

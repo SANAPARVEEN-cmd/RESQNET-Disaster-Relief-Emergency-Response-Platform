@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Report Disaster — ResQNet</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: { colors: {
+        'stormy-teal': '#006466', 'dark-teal': '#065A60', 'charcoal-blue': '#1B3A4B', 'deep-space': '#212F45',
+        success: '#22C55E', danger: '#EF4444', warning: '#F59E0B', info: '#38BDF8',
+        'text-primary': '#F8FAFC', 'text-secondary': '#CBD5E1',
+      }, fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], display: ['Space Grotesk', 'Inter', 'sans-serif'] } } },
+    };
+  </script>
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/glass.css">
+  <link rel="stylesheet" href="css/animations.css">
+  <link rel="stylesheet" href="css/responsive.css">
+  <link rel="stylesheet" href="css/utilities.css">
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+</head>
+<body>
+  <div id="mouse-glow" aria-hidden="true"></div>
+  <div id="sidebar-container"></div>
+  <div class="lg:ml-64 min-h-screen">
+    <div id="topbar-container"></div>
+    <main id="main-content" class="p-4 lg:p-6 page-enter max-w-3xl" tabindex="-1">
+      <div class="glass-card rounded-2xl p-6 lg:p-8 border border-white/10">
+        <h2 class="font-display text-xl font-bold text-text-primary mb-6 flex items-center gap-2">
+          <i data-lucide="alert-triangle" class="w-6 h-6 text-danger"></i>
+          Report a Disaster
+        </h2>
+        <form id="report-form" novalidate>
+          <div class="grid sm:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label for="type" class="block text-sm text-text-secondary mb-2">Disaster Type *</label>
+              <select id="type" name="type" required class="glass-input w-full px-4 py-3 rounded-xl text-sm">
+                <option value="">Select type</option>
+                <option value="Flood">Flood</option>
+                <option value="Earthquake">Earthquake</option>
+                <option value="Wildfire">Wildfire</option>
+                <option value="Storm">Storm / Cyclone</option>
+                <option value="Landslide">Landslide</option>
+                <option value="Other">Other</option>
+              </select>
+              <p class="field-error"></p>
+            </div>
+            <div>
+              <label for="severity" class="block text-sm text-text-secondary mb-2">Severity *</label>
+              <select id="severity" name="severity" required class="glass-input w-full px-4 py-3 rounded-xl text-sm">
+                <option value="">Select severity</option>
+                <option value="critical">Critical</option>
+                <option value="high">High</option>
+                <option value="medium">Medium</option>
+                <option value="low">Low</option>
+              </select>
+              <p class="field-error"></p>
+            </div>
+          </div>
+          <div class="mb-5">
+            <label for="description" class="block text-sm text-text-secondary mb-2">Description *</label>
+            <textarea id="description" name="description" required rows="4" class="glass-input w-full px-4 py-3 rounded-xl text-sm resize-none" placeholder="Describe the situation..."></textarea>
+            <p class="field-error"></p>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-5 mb-5">
+            <div>
+              <label for="victimCount" class="block text-sm text-text-secondary mb-2">Estimated Victims *</label>
+              <input type="number" id="victimCount" name="victimCount" required min="0" class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="0">
+              <p class="field-error"></p>
+            </div>
+            <div>
+              <label for="location" class="block text-sm text-text-secondary mb-2">Location *</label>
+              <input type="text" id="location" name="location" required class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="Address or landmark">
+              <p class="field-error"></p>
+            </div>
+          </div>
+          <div class="mb-5">
+            <label for="contact" class="block text-sm text-text-secondary mb-2">Contact Number *</label>
+            <input type="tel" id="contact" name="contact" required class="glass-input w-full px-4 py-3 rounded-xl text-sm" placeholder="+1-555-0000">
+            <p class="field-error"></p>
+          </div>
+          <div class="mb-6">
+            <label for="report-image" class="block text-sm text-text-secondary mb-2">Upload Image (optional)</label>
+            <input type="file" id="report-image" accept="image/*" class="glass-input w-full px-4 py-3 rounded-xl text-sm file:mr-4 file:py-1 file:px-3 file:rounded-lg file:border-0 file:bg-stormy-teal file:text-white file:text-sm">
+            <div id="image-preview" class="hidden mt-3 rounded-xl overflow-hidden"></div>
+          </div>
+          <button type="submit" class="ripple-btn w-full py-3 rounded-xl bg-danger hover:bg-danger/80 text-white font-medium transition-colors flex items-center justify-center gap-2">
+            <i data-lucide="send" class="w-5 h-5"></i>
+            Submit Emergency Report
+          </button>
+        </form>
+      </div>
+    </main>
+  </div>
+  <script type="module">
+    import { requireAuth } from './js/auth.js';
+    import { initLayout, renderTopBar } from './js/components.js';
+    import { initReportForm } from './js/report.js';
+    import './js/app.js';
+    requireAuth(['citizen', 'admin']);
+    document.getElementById('topbar-container').innerHTML = renderTopBar('Report Disaster', 'Submit an emergency report');
+    initLayout('report.html');
+    initReportForm();
+    lucide.createIcons();
+  </script>
+</body>
+</html>
