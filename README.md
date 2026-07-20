@@ -1,3 +1,36 @@
+<div align="center">
+
+# 🌍 ResQNet
+
+### Disaster Relief & Emergency Response Platform
+
+**Connecting Victims • Volunteers • NGOs • Emergency Responders**
+
+</div>
+
+---
+
+## 📚 Table of Contents
+
+- Project Overview
+- Problem Statement
+- Solution
+- Objectives
+- User Roles
+- Technology Stack
+- Project Structure
+- Application Pages
+- Core Functionalities
+- JavaScript Concepts
+- Browser APIs
+- Design System
+- UI Features
+- Accessibility
+- Performance
+- Why This Project is Award-Worthy
+
+---
+
 🌍 ResQNet — Disaster Relief & Emergency Response Platform
 
 Tagline
