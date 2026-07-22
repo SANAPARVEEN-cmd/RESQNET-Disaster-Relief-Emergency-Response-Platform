@@ -1,0 +1,30 @@
+[
+  {
+    "email": "citizen@resqnet.local",
+    "password": "citizen123",
+    "role": "citizen",
+    "name": "Alex Citizen",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+  },
+  {
+    "email": "volunteer@resqnet.local",
+    "password": "volunteer123",
+    "role": "volunteer",
+    "name": "Sarah Mitchell",
+    "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+  },
+  {
+    "email": "ngo@resqnet.local",
+    "password": "ngo123",
+    "role": "ngo",
+    "name": "Relief NGO",
+    "avatar": "https://api.dicebear.com/7.x/identicon/svg?seed=NGO"
+  },
+  {
+    "email": "admin@resqnet.local",
+    "password": "admin123",
+    "role": "admin",
+    "name": "System Admin",
+    "avatar": "https://api.dicebear.com/7.x/identicon/svg?seed=Admin"
+  }
+]

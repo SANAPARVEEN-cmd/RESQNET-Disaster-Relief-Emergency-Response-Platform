@@ -68,7 +68,7 @@
           </label>
           <a href="#" class="text-sm text-info hover:underline">Forgot password?</a>
         </div>
-        <button type="submit" class="ripple-btn w-full py-3 rounded-xl bg-stormy-teal hover:bg-dark-teal text-white font-medium transition-colors">
+        <button type="submit" id="login-submit" class="ripple-btn w-full py-3 rounded-xl bg-stormy-teal hover:bg-dark-teal text-white font-medium transition-colors">
           Sign In
         </button>
       </form>
@@ -84,12 +84,18 @@
           </button>
         </div>
       </div>
+
+      <p class="text-center text-sm text-text-secondary mt-6">
+        Don't have an account? <a href="register.html" class="text-info hover:underline">Sign up</a>
+      </p>
     </div>
 
     <!-- Demo Credentials -->
     <div class="glass-card rounded-2xl p-5 mt-6 border border-white/10">
       <p class="text-xs font-medium text-text-secondary mb-3 uppercase tracking-wider">Demo Accounts</p>
-      <div id="demo-accounts" class="space-y-2"></div>
+      <div id="demo-accounts" class="space-y-2">
+        <p class="text-xs text-text-secondary">Loading demo accounts…</p>
+      </div>
     </div>
 
     <p class="text-center text-sm text-text-secondary mt-6">
@@ -107,6 +113,7 @@
     const passwordInput = document.getElementById('password');
     const toggleBtn = document.getElementById('toggle-password');
     const demoContainer = document.getElementById('demo-accounts');
+    const submitBtn = document.getElementById('login-submit');
 
     emailInput.value = getRememberedEmail();
 
@@ -119,24 +126,34 @@
       lucide.createIcons();
     });
 
-    getDemoCredentials().forEach(({ email, password, role, name }) => {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 text-sm transition-colors flex items-center justify-between';
-      btn.innerHTML = `<span class="text-text-primary">${name}</span><span class="text-xs text-text-secondary capitalize">${role}</span>`;
-      btn.addEventListener('click', () => {
-        emailInput.value = email;
-        passwordInput.value = password;
+    // getDemoCredentials() is async now (it fetches data/users.json), so this needs await
+    async function renderDemoAccounts() {
+      const demoUsers = await getDemoCredentials();
+      demoContainer.innerHTML = '';
+      demoUsers.forEach(({ email, password, role, name }) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full text-left px-3 py-2 rounded-lg hover:bg-white/5 text-sm transition-colors flex items-center justify-between';
+        btn.innerHTML = `<span class="text-text-primary">${name}</span><span class="text-xs text-text-secondary capitalize">${role}</span>`;
+        btn.addEventListener('click', () => {
+          emailInput.value = email;
+          passwordInput.value = password;
+        });
+        demoContainer.appendChild(btn);
       });
-      demoContainer.appendChild(btn);
-    });
+    }
+    renderDemoAccounts();
 
-    form.addEventListener('submit', (e) => {
+    // login() is async now too (it checks data/users.json + localStorage), so await it
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
       document.getElementById('email-error').textContent = '';
       document.getElementById('password-error').textContent = '';
 
-      const result = login(
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Signing in…';
+
+      const result = await login(
         emailInput.value.trim(),
         passwordInput.value,
         document.getElementById('remember').checked
@@ -148,6 +165,8 @@
       } else {
         document.getElementById('password-error').textContent = result.error;
         showToast(result.error, 'danger');
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Sign In';
       }
     });
 
