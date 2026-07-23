@@ -37,6 +37,12 @@
   }
 }
 
+@media (max-width: 420px) {
+  .quick-actions-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .stat-trend-up { color: #EF4444; }
 .stat-trend-down { color: #22C55E; }
 

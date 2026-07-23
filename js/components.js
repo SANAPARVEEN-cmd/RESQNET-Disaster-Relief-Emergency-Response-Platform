@@ -8,6 +8,7 @@ export function renderSidebar(activePage = '') {
   const navItems = NAV_ITEMS.filter((item) => item.roles.includes(user.role));
 
   return `
+    <div id="sidebar-backdrop" class="fixed inset-0 bg-slate-950/55 backdrop-blur-sm z-30 hidden lg:hidden"></div>
     <aside id="sidebar" class="fixed left-0 top-0 h-full w-64 bg-charcoal-blue/95 backdrop-blur-xl border-r border-white/10 z-40 flex flex-col transition-transform lg:translate-x-0 -translate-x-full" aria-label="Main navigation">
       <div class="p-5 border-b border-white/10">
         <a href="index.html" class="flex items-center gap-3">
@@ -85,8 +86,21 @@ export function initLayout(activePage) {
 
   const toggle = document.getElementById('sidebar-toggle');
   const sidebar = document.getElementById('sidebar');
-  toggle?.addEventListener('click', () => {
+  const backdrop = document.getElementById('sidebar-backdrop');
+  const closeSidebar = () => {
+    sidebar?.classList.add('-translate-x-full');
+    backdrop?.classList.add('hidden');
+  };
+
+  const toggleSidebar = () => {
     sidebar?.classList.toggle('-translate-x-full');
+    backdrop?.classList.toggle('hidden');
+  };
+
+  toggle?.addEventListener('click', toggleSidebar);
+  backdrop?.addEventListener('click', closeSidebar);
+  sidebar?.querySelectorAll('a')?.forEach((link) => {
+    link.addEventListener('click', closeSidebar);
   });
 
   document.getElementById('help-shortcuts')?.addEventListener('click', () => {
